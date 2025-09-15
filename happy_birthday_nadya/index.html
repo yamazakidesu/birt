@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nadya! 🎂</title>
+    <link rel="stylesheet" href="css/nadya.css">
+    <link rel="icon" type="image/png" href="assets/images/kuromi.jpg">
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="welcome-section">
+            <div class="sanrio-character">૮ • ﻌ - ა🎀✨</div>
+            <h1 class="welcome-title">Halo Nadya or JAMET! 💕</h1>
+            <p class="welcome-text">there's surprise for you in this beautiful day!</p>
+            <button class="surprise-btn" onclick="showSurprise(); playMusic();">
+                <span class="sparkle">✨</span> CLICK ME TO SEE SURPRISE QUICK! <span class="sparkle">✨</span>
+            </button>
+        </div>
+
+        <div id="birthdaySection" class="birthday-section">
+            <div class="sanrio-character">🎂🎈🎀</div>
+            <div class="sanrio-emoji">૮₍˶ᵔ ᵕ ᵔ˶ ₎ა</div>
+            <h1 class="birthday-title">HAPPY BIRTHDAY NADYA SAVA MARITZA!</h1>
+            <span class="cake-emoji">🎂</span><span class="cake-emoji">🍰</span><span class="cake-emoji">🎂</span>
+            
+            <div class="wishes-container">
+                <div class="wish-text">
+                    <strong>🌸 Selamat ulang tahun untuk orang tersayang di muka bumi ini! 🌸</strong>
+                </div>
+                <div class="wish-text">
+                    I hope in this special day, kamu selalu diberkahi dengan kebahagiaan yang tak terhingga, selalu dalam keadaan baik dan sehat :3, and all your dreams can come true one by one. ✨
+                </div>
+                <div class="wish-text">
+                    Thank you for being the precious person in this life! . your smile and your bullying nature will always decorate and brighten my daily life. 💕
+                </div>
+                <div class="wish-text">
+                    Semoga kita bisa terus bersama melewati berbagai obstacle dalam hidup, supporting each other, and making many memories that we can remember always when we getting older. ୧ ‧₊˚ 🍮 ⋅ ☆ 🌈
+                </div>
+                <div class="wish-text">
+                    <strong>Sekali lagi, HAPPY BIRTHDAY MY LOVELY ONE! 🎉🎂💖</strong>
+                </div>
+            </div>
+        </div>
+
+        <div id="extraSurprise" class="extra-surprise-section" style="display: none;">
+            <button class="extra-surprise-btn" onclick="showVideo()">
+                🎵 Wait, there's more ! 🎵
+            </button>
+            
+            <div id="videoContainer" class="video-container" style="display: none;">
+                <video id="birthdayVideo" controls autoplay muted width="640" height="360">
+                    <source src="assets/video/happy_birthday_nadya.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung video tag.
+                </video>
+                <div style="margin-top: 15px; color: #8e44ad; font-size: 1.1em;">
+                    <strong>🎶 Video spesial untuk hari spesialmu! 🎶</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Musik background -->
+    <audio id="bgMusic" loop>
+        <source src="assets/song/yung kai - blue (Lyrics).mp3" type="audio/mp3">
+        Browser kamu tidak mendukung audio tag.
+    </audio>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = Math.random() > 0.5 ? '💕' : '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Show birthday surprise
+        function showSurprise() {
+            document.getElementById('birthdaySection').style.display = 'block';
+            document.getElementById('extraSurprise').style.display = 'block';
+            
+            document.getElementById('birthdaySection').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Play background music
+        function playMusic() {
+            const music = document.getElementById("bgMusic");
+            music.play();
+        }
+
+        // Show video
+        function showVideo() {
+            const videoContainer = document.getElementById('videoContainer');
+            const video = document.getElementById('birthdayVideo');
+
+            videoContainer.style.display = 'block';
+
+            videoContainer.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            video.play();
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            } else if (video.webkitRequestFullscreen) {
+                video.webkitRequestFullscreen();
+            } else if (video.msRequestFullscreen) {
+                video.msRequestFullscreen();
+            }
+        }
+
+        // Kalau video diklik manual → fullscreen
+        document.addEventListener("DOMContentLoaded", () => {
+            const video = document.getElementById('birthdayVideo');
+            video.addEventListener("click", () => {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) {
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) {
+                    video.msRequestFullscreen();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
